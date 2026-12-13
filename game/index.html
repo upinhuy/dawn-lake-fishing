@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danau Pagi — Memancing di Danau Indonesia</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="hud-title">
+    <h1>Danau Pagi</h1>
+    <span class="hud-sub">Memancing di danau Indonesia &middot; fajar sampai senja</span>
+  </div>
+  <div class="hud-stats">
+    <div class="stat"><span class="stat-label">Waktu</span><span class="stat-value" id="hud-time">Pagi &middot; 06:00</span></div>
+    <div class="stat"><span class="stat-label">Spot</span><span class="stat-value" id="hud-spot">Dermaga Bambu</span></div>
+    <div class="stat"><span class="stat-label">Koin</span><span class="stat-value" id="hud-coins">Rp 5.000</span></div>
+    <div class="stat"><span class="stat-label">Tangkapan</span><span class="stat-value" id="hud-catches">0 ekor</span></div>
+    <div class="stat"><span class="stat-label">Berat</span><span class="stat-value" id="hud-weight">0,0 kg</span></div>
+    <div class="stat"><span class="stat-label">Joran</span><span class="stat-value" id="hud-rod">Bambu</span></div>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="stage">
+    <canvas id="lake" width="880" height="620"></canvas>
+    <div id="tension-wrap" hidden>
+      <span class="tension-label">TEGANGAN TALI</span>
+      <div id="tension-bar"><div id="tension-fill"></div><div id="tension-danger"></div></div>
+      <span id="tension-text">0%</span>
+    </div>
+    <div id="banner" hidden></div>
+    <div id="hint">Klik air untuk melempar kail &middot; Spasi: sentak &amp; gulung &middot; 1/2/3: ganti spot &middot; B: ganti umpan</div>
+  </section>
+
+  <aside id="panel">
+    <section class="panel-box" id="log-box">
+      <h2>Log Tangkapan &mdash; Hari Ini</h2>
+      <ol id="catch-log"><li class="log-empty">Belum ada tangkapan. Lempar kailmu!</li></ol>
+      <div class="day-total">Nilai hari ini: <strong id="day-value">Rp 0</strong></div>
+      <div class="day-total">Tangkapan terbesar: <strong id="day-biggest">&mdash;</strong></div>
+    </section>
+
+    <section class="panel-box" id="shop-box">
+      <h2>Toko Pak Haji &mdash; Umpan &amp; Alat</h2>
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-tab="bait" type="button">Umpan</button>
+        <button class="shop-tab" data-tab="rod" type="button">Joran</button>
+        <button class="shop-tab" data-tab="line" type="button">Tali</button>
+        <button class="shop-tab" data-tab="reel" type="button">Katrol</button>
+      </div>
+      <ul id="shop-list"></ul>
+      <p class="shop-note">Ikan langsung dijual ke Pasar Pagi begitu mendarat. Umpan &amp; alat yang lebih baik memancing ikan yang lebih besar.</p>
+    </section>
+
+    <section class="panel-box" id="about-box">
+      <h2>Cara Main</h2>
+      <p><strong>1.</strong> Pilih spot (1/2/3) dan umpan (B). Tiap spot dan waktu punya ikan sendiri.</p>
+      <p><strong>2.</strong> Klik air untuk melempar. Tunggu pelampung: goyangan kecil itu cuma gigitan iseng &mdash; <strong>jangan sentak dulu</strong>.</p>
+      <p><strong>3.</strong> Saat pelampung <strong>tenggelam &amp; berbunyi</strong>, tekan Spasi / klik untuk menyentak.</p>
+      <p><strong>4.</strong> Tahan Spasi / klik untuk menggulung, lepas saat tali memerah &mdash; tali putus kalau tegangan penuh!</p>
+    </section>
+  </aside>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/mechanics.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
